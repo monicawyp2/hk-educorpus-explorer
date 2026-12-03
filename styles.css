@@ -252,12 +252,18 @@ textarea:focus-visible {
   letter-spacing: -0.01em;
 }
 
-.wordmark-detail {
+.wordmark-detail,
+.wordmark-credit {
   color: var(--ink-faint);
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
+}
+
+.wordmark-credit {
+  letter-spacing: 0.055em;
+  text-transform: none;
 }
 
 .header-meta {
@@ -2553,7 +2559,8 @@ html[lang="zh-Hant"] .reader-title-row h4 {
     font-size: 0.9rem;
   }
 
-  .wordmark-detail {
+  .wordmark-detail,
+  .wordmark-credit {
     max-width: 10rem;
     font-size: 0.52rem;
     line-height: 1.35;
@@ -2911,7 +2918,8 @@ html[lang="zh-Hant"] .reader-title-row h4 {
 }
 
 @media (max-width: 380px) {
-  .wordmark-detail {
+  .wordmark-detail,
+  .wordmark-credit {
     max-width: 8.3rem;
   }
 
