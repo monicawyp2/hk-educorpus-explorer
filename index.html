@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A bilingual corpus explorer for studying how meaning and grammar shift when English curriculum materials are translated into Traditional Chinese."
+    />
+    <title>Translation Bilingual Corpus Explorer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='2' fill='%23b9432e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='38' fill='%23faf7ef'%3E%E8%AD%AF%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#corpus-explorer">
+      <span data-en="Skip to corpus" data-zh="跳至語料庫">Skip to corpus</span>
+    </a>
+
+    <nav class="section-nav" aria-label="Page sections">
+      <a class="section-nav-link is-active" href="#overview" data-section-link="overview">
+        <span class="section-nav-index">01</span>
+        <span class="section-nav-label" data-en="Overview" data-zh="概覽">Overview</span>
+      </a>
+      <a class="section-nav-link" href="#context" data-section-link="context">
+        <span class="section-nav-index">02</span>
+        <span class="section-nav-label" data-en="Context" data-zh="語料背景">Context</span>
+      </a>
+      <a class="section-nav-link" href="#source-materials" data-section-link="source-materials">
+        <span class="section-nav-index">03</span>
+        <span class="section-nav-label" data-en="Source" data-zh="資料來源">Source</span>
+      </a>
+      <a class="section-nav-link" href="#why-corpus" data-section-link="why-corpus">
+        <span class="section-nav-index">04</span>
+        <span class="section-nav-label" data-en="Why corpus" data-zh="語料緣起"
+          >Why corpus</span
+        >
+      </a>
+      <a class="section-nav-link" href="#corpus-explorer" data-section-link="corpus-explorer">
+        <span class="section-nav-index">05</span>
+        <span class="section-nav-label" data-en="Explorer" data-zh="探索">Explorer</span>
+      </a>
+      <a class="section-nav-link" href="#significance" data-section-link="significance">
+        <span class="section-nav-index">06</span>
+        <span class="section-nav-label" data-en="Impact" data-zh="研究意義"
+          >Impact</span
+        >
+      </a>
+    </nav>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="#" aria-label="Translation Bilingual Corpus Explorer home">
+          <span class="wordmark-seal" aria-hidden="true">譯</span>
+          <span class="wordmark-copy">
+            <span class="wordmark-name" data-en="Bilingual Corpus" data-zh="雙語語料"
+              >Bilingual Corpus</span
+            >
+            <span
+              class="wordmark-detail"
+              data-en="Translation Studies · MA Project"
+              data-zh="翻譯研究 · 碩士論文計劃"
+              >Translation Studies · MA Project</span
+            >
+          </span>
+        </a>
+
+        <div class="header-meta">
+          <span class="edition-label">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span data-en="Corpus connected" data-zh="語料庫已連接">Corpus connected</span>
+          </span>
+          <div class="language-switch" role="group" aria-label="Interface language">
+            <button
+              class="language-button is-active"
+              type="button"
+              data-language="en"
+              aria-pressed="true"
+            >
+              EN
+            </button>
+            <span class="language-divider" aria-hidden="true"></span>
+            <button
+              class="language-button"
+              type="button"
+              data-language="zh"
+              aria-pressed="false"
+            >
+              繁中
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="hero" id="overview" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span data-en="An archive of translation in motion" data-zh="一部流動中的翻譯檔案"
+                >An archive of translation in motion</span
+              >
+            </p>
+            <h1 id="hero-title">
+              <span data-en="Translation" data-zh="翻譯">Translation</span>
+              <span class="hero-title-accent" data-en="is a shift." data-zh="即轉換。"
+                >is a shift.</span
+              >
+            </h1>
+            <p class="hero-lede">
+              <span
+                data-en="An interactive bilingual reading room for examining how meaning, grammar, and institutional language shift when English curriculum materials are translated into Traditional Chinese."
+                data-zh="一個互動雙語閱讀室，考察英語課程材料轉譯為繁體中文時，意義、語法及制度語言如何發生轉換。"
+                >An interactive bilingual reading room for examining how meaning, grammar, and
+                institutional language shift when English curriculum materials are translated into
+                Traditional Chinese.</span
+              >
+            </p>
+            <div class="hero-meta">
+              <span data-en="English → traditional Chinese" data-zh="英語 → 繁體中文"
+                >English → traditional Chinese</span
+              >
+              <span aria-hidden="true">·</span>
+              <span data-en="Citizenship and Social Development" data-zh="公民與社會發展"
+                >Citizenship and Social Development</span
+              >
+              <span aria-hidden="true">·</span>
+              <span data-en="5 coded shift types" data-zh="5 類轉換編碼">5 coded shift types</span>
+            </div>
+          </div>
+
+          <aside class="corpus-overview" aria-labelledby="overview-title">
+            <div class="overview-heading">
+              <div>
+                <p class="card-kicker" id="overview-title" data-en="Corpus at a glance" data-zh="語料概覽">
+                  Corpus at a glance
+                </p>
+                <p class="overview-edition">Data portrait / 001</p>
+              </div>
+              <span class="live-badge" data-en="Live" data-zh="即時">Live</span>
+            </div>
+
+            <div class="stat-grid" aria-live="polite">
+              <div class="stat">
+                <span class="stat-number" id="stat-pairs">—</span>
+                <span class="stat-label" data-en="Sentence pairs" data-zh="對齊句對"
+                  >Sentence pairs</span
+                >
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="stat-nominals">—</span>
+                <span class="stat-label" data-en="Unique English nominals" data-zh="英語名詞形式"
+                  >Unique English nominals</span
+                >
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="stat-verbs">—</span>
+                <span class="stat-label" data-en="Unique Chinese verbs" data-zh="中文動詞形式"
+                  >Unique Chinese verbs</span
+                >
+              </div>
+            </div>
+
+            <div class="shift-distribution">
+              <div class="shift-chart-heading">
+                <div>
+                  <p class="shift-chart-kicker" data-en="Translation shift profile" data-zh="翻譯轉換概況">
+                    Translation shift profile
+                  </p>
+                  <h3 data-en="Translation shift distribution" data-zh="翻譯轉換分佈">
+                    Translation shift distribution
+                  </h3>
+                </div>
+                <span class="shift-chart-hint" data-en="Click a bar to filter" data-zh="點按長條以篩選"
+                  >Click a bar to filter</span
+                >
+              </div>
+              <div class="shift-bars" id="shift-bars"></div>
+              <div class="shift-insight">
+                <article>
+                  <p class="shift-insight-label" data-en="Reading the pattern" data-zh="圖表解讀">
+                    Reading the pattern
+                  </p>
+                  <h4 data-en="Why paratactic / coverb shifts lead" data-zh="為何並列／介詞動詞轉換最多">
+                    Why paratactic / coverb shifts lead
+                  </h4>
+                  <p>
+                    <span
+                      data-en="CSD texts contain many procedural and legal statements: multiple conditions, causal relations, and sequences of institutional action. English often encodes these through prepositions, participial phrases, and compact nominal strings. Chinese frequently restructures them as serial verb constructions, coverb phrases, or shorter paratactic clauses. The high count reflects both language typology and the recurring rhetorical demands of this curriculum genre."
+                      data-zh="公民與社會發展文本包含大量程序及法律陳述：多重條件、因果關係，以及一連串制度行動。英語常以介詞、分詞短語及緊密的名詞串表達這些關係；中文則頻繁重組為連動結構、介詞動詞短語或較短的並列分句。因此，高頻結果同時反映語言類型差異及本課程文類的反覆修辭需求。"
+                      >CSD texts contain many procedural and legal statements: multiple conditions, causal
+                      relations, and sequences of institutional action. English often encodes these
+                      through prepositions, participial phrases, and compact nominal strings. Chinese
+                      frequently restructures them as serial verb constructions, coverb phrases, or
+                      shorter paratactic clauses. The high count reflects both language typology and
+                      the recurring rhetorical demands of this curriculum genre.</span
+                    >
+                  </p>
+                </article>
+                <article>
+                  <p class="shift-insight-label" data-en="English / Chinese contrast" data-zh="中英差異">
+                    English / Chinese contrast
+                  </p>
+                  <h4 data-en="Different ways of showing relations" data-zh="呈現關係的不同方式">
+                    Different ways of showing relations
+                  </h4>
+                  <p>
+                    <span
+                      data-en="English generally relies more heavily on hypotaxis, marking relations with conjunctions, prepositions, and subordinate clauses. Chinese more readily uses parataxis, topic–comment ordering, and verb-centred constructions, including coverbs such as 對, 向, 為, 通過, and 根據. A sentence may contain several adjustments at once, so this category is best read as a dominant coding profile rather than an exclusive diagnosis."
+                      data-zh="英語一般較依賴形合，以連詞、介詞及從屬分句標示關係；中文則較常用意合、主題—評述語序及以動詞為中心的結構，包括「對」、「向」、「為」、「通過」、「根據」等介詞動詞。同一句子可同時包含多種調整，因此此類別宜理解為主要編碼特徵，而非排他性的單一診斷。"
+                      >English generally relies more heavily on hypotaxis, marking relations with
+                      conjunctions, prepositions, and subordinate clauses. Chinese more readily uses
+                      parataxis, topic–comment ordering, and verb-centred constructions, including
+                      coverbs such as 對, 向, 為, 通過, and 根據. A sentence may contain several
+                      adjustments at once, so this category is best read as a dominant coding
+                      profile rather than an exclusive diagnosis.</span
+                    >
+                  </p>
+                </article>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="context-section" id="context" aria-labelledby="context-title">
+          <div class="context-heading">
+            <p class="section-label" data-en="Corpus provenance" data-zh="語料來源背景">
+              Corpus provenance
+            </p>
+            <h2 id="context-title">
+              <span
+                data-en="A curriculum translated across two classroom languages."
+                data-zh="一個在兩種課堂語言之間轉譯的課程。"
+                >A curriculum translated across two classroom languages.</span
+              >
+            </h2>
+            <p class="context-lead">
+              <span
+                data-en="The collection is grounded in Citizenship and Social Development (CSD), one of the compulsory senior secondary subjects examined in the Hong Kong Diploma of Secondary Education (HKDSE). Schools may use Chinese or English as the medium of instruction, and teachers often work with equivalent bilingual materials for the same curriculum."
+                data-zh="本語料以高中公民與社會發展科（CSD）為背景。該科是香港中學文憑（HKDSE）課程的核心科目之一，學校可按情況以中文或英文授課，教師往往需使用同一課程內容的中英雙語材料。"
+                >The collection is grounded in Citizenship and Social Development (CSD), one of the
+                compulsory senior secondary subjects examined in the Hong Kong Diploma of Secondary
+                Education (HKDSE). Schools may use Chinese or English as the medium of instruction,
+                and teachers often work with equivalent bilingual materials for the same
+                curriculum.</span
+              >
+            </p>
+          </div>
+
+          <div class="context-grid">
+            <article class="context-card">
+              <span class="context-index">01</span>
+              <h3 data-en="The subject setting" data-zh="科目背景">The subject setting</h3>
+              <p>
+                <span
+                  data-en="CSD entered the senior secondary curriculum in the 2021/22 school year, replacing Liberal Studies. Its scope includes Hong Kong under “one country, two systems”, the country today, and rights and responsibilities. Students are asked to interpret source materials, build arguments, and explain institutional relationships."
+                  data-zh="公民與社會發展科於2021/22學年起在中四級推行，取代通識教育科。課程涵蓋「一國兩制」下的香港、今日中國，以及權利與責任等範疇，要求學生解讀資料、建立論證，並說明制度之間的關係。"
+                  >CSD entered the senior secondary curriculum in the 2021/22 school year, replacing
+                  Liberal Studies. Its scope includes Hong Kong under “one country, two systems”,
+                  the country today, and rights and responsibilities. Students are asked to
+                  interpret source materials, build arguments, and explain institutional
+                  relationships.</span
+                >
+              </p>
+              <div class="context-tags" aria-label="Curriculum descriptors">
+                <span>HKDSE</span>
+                <span data-en="Senior secondary" data-zh="高中">Senior secondary</span>
+                <span data-en="Core subject" data-zh="核心科目">Core subject</span>
+              </div>
+            </article>
+
+            <article class="context-card">
+              <span class="context-index">02</span>
+              <h3 data-en="The bilingual condition" data-zh="雙語條件">The bilingual condition</h3>
+              <p>
+                <span
+                    data-en="Schools may use Chinese or English, so equivalent curriculum texts circulate in both languages. Translation choices become part of the teaching environment: terminology, legal references, agency, and nominal density can shape how students encounter the same policy or case."
+                  data-zh="由於學校可選用中文或英文授課，同一課程內容會以兩種語言流通。術語、法律指涉、施事關係及名詞密度等翻譯選擇，因此直接成為教學語境的一部分，影響學生如何理解同一政策或個案。"
+                    >Schools may use Chinese or English, so equivalent curriculum texts circulate in
+                    both languages. Translation choices become part of the teaching environment:
+                    terminology, legal references, agency, and nominal density can shape how
+                    students encounter the same policy or case.</span
+                >
+              </p>
+              <div class="context-tags" aria-label="Corpus languages">
+                <span>English</span>
+                <span>繁體中文</span>
+                <span data-en="Teaching materials" data-zh="教材">Teaching materials</span>
+              </div>
+            </article>
+
+            <article class="context-card">
+              <span class="context-index">03</span>
+              <h3 data-en="The collection lens" data-zh="蒐集視角">The collection lens</h3>
+              <p>
+                <span
+                  data-en="Each sentence is stored with its English source, traditional Chinese target, subject, and a coded translation shift. The set covers worksheets, case materials, legal extracts, and questions. It is a purpose-built pedagogical corpus rather than a balanced literary sample."
+                  data-zh="每句均保留英語原文、繁體中文譯文、科目及轉換編碼。文本類型包括工作紙、個案、法例摘錄及問題。這是一個具明確教學目的的語料集，而非追求文體均衡的文學語料庫。"
+                  >Each sentence is stored with its English source, traditional Chinese target,
+                  subject, and a coded translation shift. The set covers worksheets, case
+                  materials, legal extracts, and questions. It is a purpose-built pedagogical
+                  corpus rather than a balanced literary sample.</span
+                >
+              </p>
+              <div class="context-tags" aria-label="Record structure">
+                <span data-en="Sentence aligned" data-zh="句級對齊">Sentence aligned</span>
+                <span data-en="Shift coded" data-zh="轉換編碼">Shift coded</span>
+                <span data-en="Context retained" data-zh="保留語境">Context retained</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="context-note">
+            <span class="method-label" data-en="Scope note" data-zh="範圍說明">Scope note</span>
+            <span
+              data-en="The corpus is strongest as a context-rich comparison of this subject and document set. Frequency findings should be interpreted within this educational domain rather than generalised to all English–Chinese translation."
+              data-zh="此語料庫最有價值之處，是讓翻譯選擇回到原本的課程與制度語境；頻率結論應限定於本科目及本文件集，不宜直接推及所有中英翻譯。"
+              >The corpus is strongest as a context-rich comparison of this subject and document
+              set. Frequency findings should be interpreted within this educational domain rather
+              than generalised to all English–Chinese translation.</span
+            >
+          </p>
+        </section>
+
+        <section class="source-section" id="source-materials" aria-labelledby="source-title">
+          <div class="source-heading">
+            <div>
+              <p class="section-label" data-en="Primary corpus source" data-zh="主要語料來源">
+                Primary corpus source
+              </p>
+              <h2 id="source-title">
+                <span
+                  data-en="Learning and teaching resources from the EDB CSD platform."
+                  data-zh="來自教育局公民與社會發展網上資源平台的學與教資源。"
+                  >Learning and teaching resources from the EDB CSD platform.</span
+                >
+              </h2>
+            </div>
+            <div class="source-heading-aside">
+              <p>
+                <span
+                  data-en="The sentence pairs are drawn from the bilingual learning and teaching resources published on the Education Bureau’s Citizenship and Social Development Web-based Resource Platform."
+                  data-zh="本探索器的句對取自教育局「公民與社會發展科網上資源平台」所發布的雙語學與教資源。"
+                  >The sentence pairs are drawn from the bilingual learning and teaching resources
+                  published on the Education Bureau’s Citizenship and Social Development Web-based
+                  Resource Platform.</span
+                >
+              </p>
+              <a
+                class="source-link"
+                href="https://cs.edb.edcity.hk/en/lt_resources_for_ts_cs.php#paginate-1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-en="Visit the EDB resource page" data-zh="前往教育局資源頁"
+                  >Visit the EDB resource page</span
+                >
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="source-layout">
+            <article class="source-summary">
+              <p class="source-kicker" data-en="What the source contains" data-zh="資源內容">
+                What the source contains
+              </p>
+              <h3 data-en="A curated curriculum library in two languages" data-zh="一個雙語課程資源庫">
+                A curated curriculum library in two languages
+              </h3>
+              <p>
+                <span
+                  data-en="The EDB platform presents learning and teaching resources for teachers’ and students’ use. Its collection includes exemplars, PowerPoint files, worksheets, and supporting materials organized under the CSD curriculum themes and topics. Parallel English and Traditional Chinese resources make the same teaching content available across different medium-of-instruction settings."
+                  data-zh="教育局平台提供供教師及學生使用的學與教資源，包括示例、電腦簡報、工作紙及配套材料，並按公民與社會發展科的課程主題與課題編排。中英並行的資源讓同一教學內容可配合不同授課語言的需要。"
+                  >The EDB platform presents learning and teaching resources for teachers’ and students’
+                  use. Its collection includes exemplars, PowerPoint files, worksheets, and supporting
+                  materials organized under the CSD curriculum themes and topics. Parallel English and
+                  Traditional Chinese resources make the same teaching content available across
+                  different medium-of-instruction settings.</span
+                >
+              </p>
+              <p>
+                <span
+                  data-en="The corpus grows out of this practical teaching archive. Each sentence pair preserves the English wording, the corresponding traditional Chinese wording, and the curriculum context so that translation choices can be examined at the level of the full sentence."
+                  data-zh="本語料庫由此教學資源而生。每一句對均保留英文措辭、相應的繁體中文措辭及課程語境，讓翻譯選擇得以在完整句子的層面接受考察。"
+                  >The corpus grows out of this practical teaching archive. Each sentence pair preserves
+                  the English wording, the corresponding traditional Chinese wording, and the
+                  curriculum context so that translation choices can be examined at the level of the
+                  full sentence.</span
+                >
+              </p>
+            </article>
+
+            <dl class="source-facts">
+              <div>
+                <dt data-en="Publisher" data-zh="發布機構">Publisher</dt>
+                <dd data-en="Education Bureau, HKSAR" data-zh="香港特別行政區教育局">
+                  Education Bureau, HKSAR
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Platform" data-zh="平台">Platform</dt>
+                <dd data-en="CSD Web-based Resource Platform" data-zh="公民與社會發展科網上資源平台">
+                  CSD Web-based Resource Platform
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Languages" data-zh="語言">Languages</dt>
+                <dd>English / 繁體中文</dd>
+              </div>
+              <div>
+                <dt data-en="Resource types" data-zh="資源類型">Resource types</dt>
+                <dd data-en="Exemplars · worksheets · presentations" data-zh="示例 · 工作紙 · 簡報">
+                  Exemplars · worksheets · presentations
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="source-method" aria-label="Corpus construction steps">
+            <article>
+              <span class="source-step">01</span>
+              <h4 data-en="Resource selection" data-zh="資源選取">Resource selection</h4>
+              <p
+                data-en="Bilingual curriculum resources are selected from the source platform’s thematic collection."
+                data-zh="從資源平台按課程主題選取中英雙語教材。"
+              >
+                Bilingual curriculum resources are selected from the source platform’s thematic
+                collection.
+              </p>
+            </article>
+            <article>
+              <span class="source-step">02</span>
+              <h4 data-en="Sentence alignment" data-zh="句級對齊">Sentence alignment</h4>
+              <p
+                data-en="English and Chinese sentences are aligned so that source wording and translated wording remain directly comparable."
+                data-zh="對齊英文與中文句子，使原文措辭與譯文措辭可直接比較。"
+              >
+                English and Chinese sentences are aligned so that source wording and translated
+                wording remain directly comparable.
+              </p>
+            </article>
+            <article>
+              <span class="source-step">03</span>
+              <h4 data-en="Shift coding" data-zh="轉換編碼">Shift coding</h4>
+              <p
+                data-en="Each pair receives a translation-shift category and a stable record ID for filtering, reading, and citation."
+                data-zh="為每對句子標註翻譯轉換類別與固定紀錄編號，供篩選、閱讀及引用。"
+              >
+                Each pair receives a translation-shift category and a stable record ID for
+                filtering, reading, and citation.
+              </p>
+            </article>
+          </div>
+
+          <p class="source-disclaimer">
+            <span class="method-label" data-en="Attribution note" data-zh="來源說明"
+              >Attribution note</span
+            >
+            <span
+              data-en="This explorer is an independent MA Translation Studies project. It links to the official EDB resource platform for reference and does not represent an official EDB publication."
+              data-zh="本探索器為獨立的翻譯研究文學碩士項目，僅連結至教育局官方資源平台供參考，並不代表教育局的官方出版物。"
+              >This explorer is an independent MA Translation Studies project. It links to the
+              official EDB resource platform for reference and does not represent an official EDB
+              publication.</span
+            >
+          </p>
+        </section>
+
+        <section class="rationale" id="why-corpus" aria-labelledby="rationale-title">
+          <div class="section-number" aria-hidden="true">04</div>
+          <div>
+            <p class="section-label" data-en="Why this corpus" data-zh="語料緣起">Why this corpus</p>
+            <h2 id="rationale-title">
+              <span data-en="Read the sentence, not just the word." data-zh="讀句子，而非只讀詞語。"
+                >Read the sentence, not just the word.</span
+              >
+            </h2>
+          </div>
+          <p class="rationale-copy">
+            <span
+              data-en="English academic prose often compresses actions into abstract nouns. Chinese translations frequently unpack those nominal strings into verbs, clauses, and explicit relations. This explorer keeps both texts in view while making the grammatical reorganisation searchable."
+              data-zh="英語學術文本常把動作壓縮成抽象名詞；中文譯文則經常把名詞串拆解為動詞、小句及明確關係。此探索器並置兩個文本，同時讓語法重組過程可被搜尋。"
+              >English academic prose often compresses actions into abstract nouns. Chinese
+              translations frequently unpack those nominal strings into verbs, clauses, and
+              explicit relations. This explorer keeps both texts in view while making the
+              grammatical reorganisation searchable.</span
+            >
+          </p>
+        </section>
+
+        <section class="explorer-section" id="corpus-explorer" aria-labelledby="explorer-title">
+          <div class="section-intro">
+            <div>
+              <p class="section-label" data-en="Corpus workspace" data-zh="語料工作台">Corpus workspace</p>
+              <h2 id="explorer-title" data-en="Explore the alignment" data-zh="探索句對對齊"
+                >Explore the alignment</h2
+              >
+            </div>
+            <p class="section-summary">
+              <span
+                data-en="Search every field, narrow by exact shift type, then open a record for a close bilingual reading and an interpreting prompt."
+                data-zh="搜尋所有欄位，按精確轉換類型篩選，再開啟紀錄進行雙語細讀與傳譯提示分析。"
+                >Search every field, narrow by exact shift type, then open a record for a close
+                bilingual reading and an interpreting prompt.</span
+              >
+            </p>
+          </div>
+
+          <div class="workspace">
+            <section class="browser-panel" aria-labelledby="browser-title">
+              <header class="browser-header">
+                <div class="panel-heading">
+                  <span class="panel-index">01</span>
+                  <div>
+                    <h3 id="browser-title" data-en="Record index" data-zh="紀錄索引">Record index</h3>
+                    <p id="results-summary" aria-live="polite">Loading corpus…</p>
+                  </div>
+                </div>
+                <div class="index-actions">
+                  <button class="text-button" id="random-record" type="button">
+                    <span aria-hidden="true">↝</span>
+                    <span data-en="Random" data-zh="隨機">Random</span>
+                  </button>
+                  <a
+                    class="text-button"
+                    id="csv-download"
+                    href="hk_curriculum_sentence_alignment.csv"
+                    download
+                  >
+                    <span aria-hidden="true">↓</span>
+                    <span data-en="CSV" data-zh="CSV">CSV</span>
+                  </a>
+                </div>
+              </header>
+
+              <div class="control-panel">
+                <label class="search-field">
+                  <span class="search-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden" data-en="Search the corpus" data-zh="搜尋語料庫"
+                    >Search the corpus</span
+                  >
+                  <input
+                    id="search-input"
+                    type="search"
+                    autocomplete="off"
+                    spellcheck="false"
+                    data-placeholder-en="Search English, Chinese, subject, shift, or ID…"
+                    data-placeholder-zh="搜尋英文、中文、科目、轉換類型或編號…"
+                    placeholder="Search English, Chinese, subject, shift, or ID…"
+                  />
+                  <kbd>/</kbd>
+                </label>
+
+                <div class="filter-grid">
+                  <label class="select-field" for="search-scope">
+                    <span data-en="Search in" data-zh="搜尋範圍">Search in</span>
+                    <select id="search-scope">
+                      <option value="all" data-en="All fields" data-zh="所有欄位">All fields</option>
+                      <option value="source_text" data-en="English source" data-zh="英語原文"
+                        >English source</option
+                      >
+                      <option value="target_text" data-en="Chinese translation" data-zh="中文譯文"
+                        >Chinese translation</option
+                      >
+                    </select>
+                  </label>
+                  <label class="select-field" for="subject-filter">
+                    <span data-en="Subject" data-zh="科目">Subject</span>
+                    <select id="subject-filter">
+                      <option value="" data-en="All subjects" data-zh="所有科目">All subjects</option>
+                    </select>
+                  </label>
+                  <label class="select-field" for="shift-filter">
+                    <span data-en="Translation shift" data-zh="翻譯轉換">Translation shift</span>
+                    <select id="shift-filter">
+                      <option value="" data-en="All shifts" data-zh="所有轉換">All shifts</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="control-footer">
+                  <p id="active-filter-summary">
+                    <span data-en="Showing the full corpus" data-zh="顯示完整語料庫"
+                      >Showing the full corpus</span
+                    >
+                  </p>
+                  <button class="clear-button" id="clear-filters" type="button">
+                    <span data-en="Clear filters" data-zh="清除篩選">Clear filters</span>
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="record-list" id="record-list" role="listbox" aria-label="Corpus records"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-mark" aria-hidden="true">∅</span>
+                <h4 data-en="No records found" data-zh="找不到紀錄">No records found</h4>
+                <p data-en="Try a broader search or clear the active filters." data-zh="請嘗試更廣泛的搜尋，或清除篩選。">
+                  Try a broader search or clear the active filters.
+                </p>
+                <button type="button" id="empty-clear" data-en="Clear all filters" data-zh="清除所有篩選">
+                  Clear all filters
+                </button>
+              </div>
+            </section>
+
+            <aside class="reader-panel" aria-labelledby="reader-heading">
+              <div class="reader-sticky">
+                <header class="reader-header">
+                  <div>
+                    <p class="reader-kicker" data-en="Close reading" data-zh="雙語細讀">Close reading</p>
+                    <h3 id="reader-heading" data-en="Selected record" data-zh="已選紀錄">
+                      Selected record
+                    </h3>
+                  </div>
+                  <button class="copy-button" id="copy-top" type="button">
+                    <span class="copy-icon" aria-hidden="true"></span>
+                    <span data-en="Copy record" data-zh="複製紀錄">Copy record</span>
+                  </button>
+                </header>
+                <div class="reader-content" id="desktop-reader" aria-live="polite"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="significance" id="significance" aria-labelledby="significance-title">
+          <div class="significance-heading">
+            <p class="section-label" data-en="Why it matters" data-zh="研究意義">Why it matters</p>
+            <h2 id="significance-title">
+              <span
+                data-en="A small grammatical shift can change the lesson."
+                data-zh="一個細微的語法轉換，足以改變課堂。"
+                >A small grammatical shift can change the lesson.</span
+              >
+            </h2>
+            <p class="significance-lead">
+              <span
+                data-en="The explorer turns a translation-studies question into a practical resource: when does Chinese recover an action that English has compressed into a noun, and what does that choice do to responsibility, clarity, and emphasis?"
+                data-zh="這個探索器把翻譯研究問題帶回教學現場：中文何時會把英語壓縮於名詞的行動重新展開？這種選擇又如何改變責任、清晰度與重點？"
+                >The explorer turns a translation-studies question into a practical resource: when
+                does Chinese recover an action that English has compressed into a noun, and what
+                does that choice do to responsibility, clarity, and emphasis?</span
+              >
+            </p>
+          </div>
+
+          <div class="significance-grid">
+            <article class="impact-card">
+              <p class="impact-kicker" data-en="For educators" data-zh="教育工作者">For educators</p>
+              <h3 data-en="Teach the decision, not only the definition." data-zh="教授選擇，而不只是定義。">
+                Teach the decision, not only the definition.
+              </h3>
+              <ul>
+                <li
+                  data-en="Compare bilingual CSD materials without losing the sentence context."
+                  data-zh="在保留完整句境的同時，比較公民與社會發展科的中英教材。"
+                >
+                  Compare bilingual CSD materials without losing the sentence context.
+                </li>
+                <li
+                  data-en="Make nominal density and hidden agency visible before students paraphrase or write source-based answers."
+                  data-zh="在學生改寫資料或撰寫資料題答案之前，讓名詞密度及隱含施事關係變得可見。"
+                >
+                  Make nominal density and hidden agency visible before students paraphrase or write
+                  source-based answers.
+                </li>
+                <li
+                  data-en="Use the interpreting prompts to scaffold bilingual discussion and subject-specific expression."
+                  data-zh="運用傳譯提示支援雙語討論及科目專用表達。"
+                >
+                  Use the interpreting prompts to scaffold bilingual discussion and subject-specific
+                  expression.
+                </li>
+              </ul>
+            </article>
+
+            <article class="impact-card">
+              <p class="impact-kicker" data-en="For researchers" data-zh="研究者">For researchers</p>
+              <h3 data-en="Follow the grammar into its institutional setting." data-zh="從語法追蹤到制度語境。">
+                Follow the grammar into its institutional setting.
+              </h3>
+              <ul>
+                <li
+                  data-en="Study how curriculum, legal, and civic discourse reshape grammatical relations."
+                  data-zh="研究課程、法律及公民論述如何重塑語法關係。"
+                >
+                  Study how curriculum, legal, and civic discourse reshape grammatical relations.
+                </li>
+                <li
+                  data-en="Use stable record IDs and shift codes to build reproducible small-corpus studies."
+                  data-zh="利用固定紀錄編號及轉換編碼，建立可重現的小型語料研究。"
+                >
+                  Use stable record IDs and shift codes to build reproducible small-corpus studies.
+                </li>
+                <li
+                  data-en="Connect sentence-level transposition to broader questions of curriculum mediation and translator agency."
+                  data-zh="把句級轉換連結到課程中介、譯者能動性及教育話語等更廣泛的問題。"
+                >
+                  Connect sentence-level transposition to broader questions of curriculum mediation
+                  and translator agency.
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <footer class="significance-note">
+            <span class="method-label" data-en="Working thesis" data-zh="研究命題"
+              >Working thesis</span
+            >
+            <p>
+              <span
+                data-en="The significance is not simply that English uses nouns and Chinese uses verbs. Each shift is an interpretive act, shaped by institutional language, audience, and the demands of teaching."
+                data-zh="關鍵不僅在於英語多用名詞、中文多用動詞；每一次轉換都是受制度語言、讀者及教學需求塑造的解釋行為。"
+                >The significance is not simply that English uses nouns and Chinese uses verbs. Each
+                shift is an interpretive act, shaped by institutional language, audience, and the
+                demands of teaching.</span
+              >
+            </p>
+          </footer>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          <span data-en="Translation Bilingual Corpus Explorer" data-zh="雙語翻譯語料探索器"
+            >Translation Bilingual Corpus Explorer</span
+          >
+          <span class="footer-divider" aria-hidden="true">·</span>
+          <span data-en="MA Translation Studies" data-zh="翻譯研究文學碩士"
+            >MA Translation Studies</span
+          >
+        </p>
+        <p class="footer-note">
+          <span data-en="A close-reading instrument for translators and researchers." data-zh="為譯者與研究者而設的細讀工具。"
+            >A close-reading instrument for translators and researchers.</span
+          >
+        </p>
+      </footer>
+    </div>
+
+    <dialog
+      class="reader-dialog"
+      id="reader-dialog"
+      aria-labelledby="mobile-reader-title"
+      aria-modal="true"
+    >
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <p class="reader-kicker" data-en="Close reading" data-zh="雙語細讀">Close reading</p>
+            <h2 id="mobile-reader-title" data-en="Selected record" data-zh="已選紀錄">
+              Selected record
+            </h2>
+          </div>
+          <button class="dialog-close" id="close-reader-dialog" type="button">
+            <span data-en="Close" data-zh="關閉">Close</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="reader-content dialog-reader-content" id="mobile-reader"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <p class="noscript-note">
+        This corpus explorer requires JavaScript. The source CSV remains available for download.
+      </p>
+    </noscript>
+  </body>
+</html>
