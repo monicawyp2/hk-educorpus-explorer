@@ -34,18 +34,26 @@
         <span class="section-nav-index">03</span>
         <span class="section-nav-label" data-en="Source" data-zh="資料來源">Source</span>
       </a>
-      <a class="section-nav-link" href="#why-corpus" data-section-link="why-corpus">
+      <a class="section-nav-link" href="#codebook" data-section-link="codebook">
         <span class="section-nav-index">04</span>
+        <span class="section-nav-label" data-en="Codebook" data-zh="編碼手冊">Codebook</span>
+      </a>
+      <a class="section-nav-link" href="#why-corpus" data-section-link="why-corpus">
+        <span class="section-nav-index">05</span>
         <span class="section-nav-label" data-en="Why corpus" data-zh="語料緣起"
           >Why corpus</span
         >
       </a>
       <a class="section-nav-link" href="#corpus-explorer" data-section-link="corpus-explorer">
-        <span class="section-nav-index">05</span>
+        <span class="section-nav-index">06</span>
         <span class="section-nav-label" data-en="Explorer" data-zh="探索">Explorer</span>
       </a>
+      <a class="section-nav-link" href="#ai-use" data-section-link="ai-use">
+        <span class="section-nav-index">07</span>
+        <span class="section-nav-label" data-en="AI Use" data-zh="AI 使用">AI Use</span>
+      </a>
       <a class="section-nav-link" href="#significance" data-section-link="significance">
-        <span class="section-nav-index">06</span>
+        <span class="section-nav-index">08</span>
         <span class="section-nav-label" data-en="Impact" data-zh="研究意義"
           >Impact</span
         >
@@ -477,8 +485,50 @@
           </p>
         </section>
 
+        <section class="codebook-section" id="codebook" aria-labelledby="codebook-title">
+          <div class="codebook-heading">
+            <p class="section-label" data-en="Analytical framework" data-zh="分析框架">
+              Analytical framework
+            </p>
+            <h2 id="codebook-title">
+              <span data-en="The five-code codebook" data-zh="五類翻譯轉換編碼">
+                The five-code codebook
+              </span>
+            </h2>
+            <p>
+              <span
+                data-en="Each sentence pair receives one primary code based on the most salient translation decision. Definitions remain deliberately close to the observable wording so that other researchers can audit and reuse the categories."
+                data-zh="每一句對按最顯著的翻譯選擇標註一個主要編碼。各類定義盡量貼近可觀察的措辭，讓其他研究者能審核並重用這些類別。"
+                >Each sentence pair receives one primary code based on the most salient translation
+                decision. Definitions remain deliberately close to the observable wording so that
+                other researchers can audit and reuse the categories.</span
+              >
+            </p>
+          </div>
+
+          <div class="codebook-table">
+            <div class="codebook-column-headings" aria-hidden="true">
+              <span data-en="Code" data-zh="編碼">Code</span>
+              <span data-en="Operational definition" data-zh="操作定義">Operational definition</span>
+              <span data-en="Pairs" data-zh="句對">Pairs</span>
+            </div>
+            <ol class="codebook-list" id="codebook-rows"></ol>
+          </div>
+
+          <p class="codebook-note">
+            <span class="method-label" data-en="Coding note" data-zh="編碼說明">Coding note</span>
+            <span
+              data-en="A sentence may display more than one shift. The code records the dominant analytic feature while the full bilingual record remains available for close reading and reinterpretation."
+              data-zh="同一句子可能出現多種轉換。編碼記錄主要分析特徵，完整雙語紀錄仍保留供細讀與重新詮釋。"
+              >A sentence may display more than one shift. The code records the dominant analytic
+              feature while the full bilingual record remains available for close reading and
+              reinterpretation.</span
+            >
+          </p>
+        </section>
+
         <section class="rationale" id="why-corpus" aria-labelledby="rationale-title">
-          <div class="section-number" aria-hidden="true">04</div>
+          <div class="section-number" aria-hidden="true">05</div>
           <div>
             <p class="section-label" data-en="Why this corpus" data-zh="語料緣起">Why this corpus</p>
             <h2 id="rationale-title">
@@ -633,6 +683,108 @@
               </div>
             </aside>
           </div>
+        </section>
+
+        <section class="ai-use-section" id="ai-use" aria-labelledby="ai-use-title">
+          <div class="ai-use-heading">
+            <p class="section-label" data-en="Transparency note" data-zh="透明說明">Transparency note</p>
+            <h2 id="ai-use-title">
+              <span data-en="What AI does, and what I do manually" data-zh="AI 負責什麼，我手動完成什麼">
+                What AI does, and what I do manually
+              </span>
+            </h2>
+            <p>
+              <span
+                data-en="AI supports close reading after the corpus and its codes are already in place. It does not source the sentences, assign the translation-shift labels, or replace the researcher’s final judgment."
+                data-zh="AI 只在語料及編碼已完成後支援細讀。它不會負責選取句子、標註翻譯轉換類別，亦不會取代研究者的最終判斷。"
+                >AI supports close reading after the corpus and its codes are already in place. It does
+                not source the sentences, assign the translation-shift labels, or replace the
+                researcher’s final judgment.</span
+              >
+            </p>
+          </div>
+
+          <div class="ai-responsibility-grid">
+            <article class="responsibility-card ai-card">
+              <div class="responsibility-heading">
+                <span class="responsibility-mark">AI</span>
+                <div>
+                  <p class="impact-kicker" data-en="Assisted" data-zh="輔助工作">Assisted</p>
+                  <h3 data-en="Drafting an interpretation" data-zh="起草分析與提示">
+                    Drafting an interpretation
+                  </h3>
+                </div>
+              </div>
+              <ul>
+                <li
+                  data-en="When a user supplies an OpenAI or Gemini key, the analyzer drafts a sentence-level account of the nominal-to-verb transposition."
+                  data-zh="使用者提供 OpenAI 或 Gemini 金鑰後，分析器會起草所選句子的名詞轉動詞分析。"
+                >
+                  When a user supplies an OpenAI or Gemini key, the analyzer drafts a sentence-level
+                  account of the nominal-to-verb transposition.
+                </li>
+                <li
+                  data-en="It suggests a practical interpreting prompt and can test a custom English–Chinese sentence pair."
+                  data-zh="它會提出實用傳譯提示，並可測試自訂的中英句對。"
+                >
+                  It suggests a practical interpreting prompt and can test a custom English–Chinese
+                  sentence pair.
+                </li>
+                <li
+                  data-en="Without a key, the explorer provides a transparent offline heuristic instead of calling an external model."
+                  data-zh="未提供金鑰時，探索器會使用透明的離線啟發式分析，而不會呼叫外部模型。"
+                >
+                  Without a key, the explorer provides a transparent offline heuristic instead of
+                  calling an external model.
+                </li>
+              </ul>
+            </article>
+
+            <article class="responsibility-card manual-card">
+              <div class="responsibility-heading">
+                <span class="responsibility-mark">ME</span>
+                <div>
+                  <p class="impact-kicker" data-en="Manual research" data-zh="人工研究">Manual research</p>
+                  <h3 data-en="Building and checking the evidence" data-zh="建立與核對研究證據">
+                    Building and checking the evidence
+                  </h3>
+                </div>
+              </div>
+              <ul>
+                <li
+                  data-en="I selected the source materials, aligned each English sentence with its Chinese counterpart and preserved the original wording."
+                  data-zh="我選取原始材料、對齊中英句子，並保留原文措辭。"
+                >
+                  I selected the source materials, aligned each English sentence with its Chinese
+                  counterpart and preserved the original wording.
+                </li>
+                <li
+                  data-en="I applied and checked the five-code scheme, including cases where several shifts overlap."
+                  data-zh="我套用並核對五類轉換編碼，包括多種轉換同時出現的情況。"
+                >
+                  I applied and checked the five-code scheme, including cases where several shifts
+                  overlap.
+                </li>
+                <li
+                  data-en="I verified terminology, quotations and corpus descriptions, then reviewed every AI suggestion before using it."
+                  data-zh="我核對術語、引文及語料描述，並在使用任何 AI 建議前逐一審閱。"
+                >
+                  I verified terminology, quotations and corpus descriptions, then reviewed every AI
+                  suggestion before using it.
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="ai-use-note">
+            <span class="method-label" data-en="Scope" data-zh="範圍">Scope</span>
+            <span
+              data-en="The AI analyzer is an optional interpretive aid. Corpus data and translation-shift codes are not AI-generated."
+              data-zh="AI 分析器是自選的詮釋輔助工具。語料資料及翻譯轉換編碼並非由 AI 生成。"
+              >The AI analyzer is an optional interpretive aid. Corpus data and translation-shift
+              codes are not AI-generated.</span
+            >
+          </p>
         </section>
 
         <section class="significance" id="significance" aria-labelledby="significance-title">

@@ -23,6 +23,38 @@
     "Passive to Active",
     "Inanimate Subject Shift",
   ];
+  const CODEBOOK = [
+    {
+      shift: "Nominal to Verbal",
+      code: "N → V",
+      en: "An English nominal or nominalised process becomes a Chinese verb or verb phrase.",
+      zh: "英語名詞或名詞化過程在中文中改寫為動詞或動詞短語。",
+    },
+    {
+      shift: "Terminological Equivalence",
+      code: "TERM",
+      en: "A legal, institutional or curriculum term takes a stable, established Chinese equivalent.",
+      zh: "法律、制度或課程術語採用穩定且公認的中文對應詞。",
+    },
+    {
+      shift: "Paratactic / Coverb Shift",
+      code: "PARA",
+      en: "A hypotactic English relation becomes a linked clause or coverb construction in Chinese.",
+      zh: "英語的形合關係改寫為中文並列小句或介詞動詞結構。",
+    },
+    {
+      shift: "Passive to Active",
+      code: "ACT",
+      en: "An English passive construction becomes an active or subjectless Chinese clause.",
+      zh: "英語被動結構改寫為主動或無主語中文小句。",
+    },
+    {
+      shift: "Inanimate Subject Shift",
+      code: "SUBJ",
+      en: "An English inanimate subject becomes an adverbial, object or different grammatical subject.",
+      zh: "英語的非生命主語在中文中改為狀語、賓語或不同語法主語。",
+    },
+  ];
   const NOMINAL_SUFFIX =
     /(?:tion|sion|ment|ness|ity|ance|ence|ship|hood|ism|acy|ure|age|ery)$/i;
   const NOMINAL_LEXICON = new Set(
@@ -247,6 +279,7 @@
     statNominals: document.querySelector("#stat-nominals"),
     statVerbs: document.querySelector("#stat-verbs"),
     shiftBars: document.querySelector("#shift-bars"),
+    codebookRows: document.querySelector("#codebook-rows"),
     searchInput: document.querySelector("#search-input"),
     searchScope: document.querySelector("#search-scope"),
     subjectFilter: document.querySelector("#subject-filter"),
@@ -400,6 +433,28 @@
         `;
       })
       .join("");
+  }
+
+  function renderCodebook() {
+    const counts = new Map(corpusStats.shiftDistribution);
+    elements.codebookRows.innerHTML = CODEBOOK.map((entry, index) => {
+      const count = counts.get(entry.shift) || 0;
+      const share = records.length === 0 ? 0 : Math.round((count / records.length) * 100);
+      return `
+        <li class="codebook-row">
+          <span class="codebook-index">${String(index + 1).padStart(2, "0")}</span>
+          <span class="codebook-code">${escapeHtml(entry.code)}</span>
+          <div class="codebook-definition">
+            <h3>${escapeHtml(getShiftLabel(entry.shift))}</h3>
+            <p>${escapeHtml(entry[state.language])}</p>
+          </div>
+          <span class="codebook-count">
+            <strong>${number(count)}</strong>
+            <small>${share}%</small>
+          </span>
+        </li>
+      `;
+    }).join("");
   }
 
   function makeOption(value, label) {
@@ -1032,6 +1087,7 @@
     elements.csvDownload.setAttribute("aria-label", isChinese ? "下載原始 CSV" : "Download source CSV");
     renderFilterOptions();
     renderStats();
+    renderCodebook();
     renderRecordList();
     renderCurrentReader();
     if (persist) saveLanguage(state.language);
